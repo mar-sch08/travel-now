@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TravelNow - Agencia de Viajes</title>
+  <link rel="stylesheet" href="travel.css">
+</head> 
+<body>
+  <!-- Música de ambiente -->
+  <audio autoplay loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Encabezado con logo más grande y nombre -->
+  <header>
+    <img src="travel.jpg" alt="Logo TravelNow" width="200">
+    <h1>TravelNow</h1>
+    <p>Tu aventura comienza aquí</p>
+  </header>
+
+  <!-- Menú de navegación -->
+  <nav>
+    <a href="#galeria">Galería</a>
+    <a href="#video">Video</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- Galería de imágenes -->
+  <section id="galeria">
+    <h2>Destinos Turísticos</h2>
+    <div class="galeria">
+      <img src="destino1.jpg" alt="Destino 1">
+      <img src="destino2.jpg" alt="Destino 2">
+      <img src="destino3.jpg" alt="Destino 3">
+    </div>
+  </section>
+
+  <!-- Video promocional corregido -->
+  <section id="video">
+    <h2>Video Promocional</h2>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/1w7OgIMMRc4"
+      title="Video TravelNow" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </section>
+
+  <!-- Formulario de contacto -->
+  <section id="contacto">
+    <h2>Formulario de Contacto</h2>
+    <form id="formulario">
+      <input type="text" id="nombre" placeholder="Nombre" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="text" id="destino" placeholder="Destino favorito" required>
+      <textarea id="mensaje" placeholder="Mensaje" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <!-- Lista de contactos guardados y botón para borrarlos -->
+    <div id="contactos">
+      <h3>Contactos Guardados</h3>
+      <ul id="listaContactos"></ul>
+      <button id="borrarContactos">Borrar todos los contactos</button>
+    </div>
+  </section>
+
+  <!-- Script para manejar el formulario y LocalStorage -->
+  <script>
+    const formulario = document.getElementById('formulario');
+    const listaContactos = document.getElementById('listaContactos');
+    const botonBorrar = document.getElementById('borrarContactos');
+
+    function mostrarContactos() {
+      listaContactos.innerHTML = '';
+      const contactos = JSON.parse(localStorage.getItem('contactos')) || [];
+      contactos.forEach(c => {
+        const li = document.createElement('li');
+        li.textContent = `${c.nombre} - ${c.email} - ${c.destino} - ${c.mensaje}`;
+        listaContactos.appendChild(li);
+      });
+    }
+
+    formulario.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const contacto = {
+        nombre: document.getElementById('nombre').value,
+        email: document.getElementById('email').value,
+        destino: document.getElementById('destino').value,
+        mensaje: document.getElementById('mensaje').value
+      };
+      const contactos = JSON.parse(localStorage.getItem('contactos')) || [];
+      contactos.push(contacto);
+      localStorage.setItem('contactos', JSON.stringify(contactos));
+      formulario.reset();
+      mostrarContactos();
+    });
+
+    botonBorrar.addEventListener('click', function() {
+      localStorage.removeItem('contactos');
+      mostrarContactos();
+    });
+
+    window.onload = mostrarContactos;
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
